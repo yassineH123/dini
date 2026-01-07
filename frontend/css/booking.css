@@ -1,0 +1,96 @@
+/* booking.css */
+.booking-container {
+  padding: 40px 0;
+  background: var(--gray-50);
+  min-height: calc(100vh - 200px);
+}
+
+.booking-header {
+  margin-bottom: 40px;
+}
+
+.booking-header h1 {
+  font-size: 2.5rem;
+  color: var(--blablacar-dark);
+  margin-bottom: 10px;
+}
+
+.user-info {
+  color: var(--gray-600);
+  font-size: 1.1rem;
+}
+
+.bookings-list {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.booking-filters {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 10px 24px;
+  border: 2px solid var(--gray-200);
+  background: transparent;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.filter-btn.active {
+  background: var(--blablacar-blue);
+  color: var(--white);
+  border-color: var(--blablacar-blue);
+}
+
+.booking-card {
+  background: var(--gray-50);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--gray-200);
+}
+
+.route-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.route-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--blablacar-blue);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+.route-details h4 {
+  font-size: 1.2rem;
+  color: var(--blablacar-dark);
+  margin-bottom: 5px;
+}
+
+.booking-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--blablacar-blue);
+}
+
+.booking-actions {
+  display: flex;
+  gap: 12px;
+}

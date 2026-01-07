@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Covoiturage Maroc - Voyagez ensemble, économisez plus</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="blablacar-header">
+    <div class="container">
+      <div class="header-content">
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+          <i class="fas fa-car"></i>
+          <span class="logo-text">Covoiturage<span class="logo-highlight">Maroc</span></span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+          <a href="search.html" class="nav-link">
+            <i class="fas fa-search"></i>
+            <span>Rechercher</span>
+          </a>
+          <a href="publish.html" class="nav-link nav-highlight">
+            <i class="fas fa-plus-circle"></i>
+            <span>Publier un trajet</span>
+          </a>
+          
+          <!-- Section authentification (sera remplie par JS) -->
+          <div id="authSection">
+            <!-- Rempli dynamiquement -->
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">Vous avez vos plans, on a vos bons plans.</h1>
+        
+        <!-- Formulaire de recherche -->
+        <div class="search-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-map-marker-alt"></i> Départ</label>
+              <input type="text" placeholder="D'où partez-vous ?">
+            </div>
+            
+            <div class="form-group">
+              <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+              <input type="text" placeholder="Où allez-vous ?">
+            </div>
+            
+            <div class="form-group">
+              <label><i class="fas fa-calendar"></i> Aller</label>
+              <input type="text" placeholder="Aujourd'hui" value="Aujourd'hui">
+            </div>
+            
+            <div class="form-group">
+              <label><i class="fas fa-calendar"></i> Retour</label>
+              <input type="text" placeholder="Ajouter retour">
+            </div>
+            
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Passagers</label>
+              <div class="passenger-select">
+                <span>1 passager</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+            </div>
+            
+            <button class="search-btn" onclick="window.location.href='search.html'">
+              <i class="fas fa-search"></i>
+              Rechercher
+            </button>
+          </div>
+          
+          <div class="form-options">
+            <label class="checkbox-option">
+              <input type="checkbox">
+              <span>Afficher les hébergements</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Options de transport -->
+        <div class="transport-options">
+          <h2>On y va comment ?</h2>
+          <div class="options-grid">
+            <div class="option-card active">
+              <div class="option-icon">
+                <i class="fas fa-car"></i>
+              </div>
+              <h3>Covoiturage</h3>
+              <p>Allez partout, à prix mini</p>
+            </div>
+            
+            <div class="option-card">
+              <div class="option-icon">
+                <i class="fas fa-bus"></i>
+              </div>
+              <h3>Bus</h3>
+              <p>Plus de 250 destinations à partir de 2,99 €</p>
+            </div>
+            
+            <div class="option-card">
+              <div class="option-icon">
+                <i class="fas fa-train"></i>
+              </div>
+              <h3>Train</h3>
+              <p>SNCF, Renfe et Iryo sans frais supplémentaires</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION EARNINGS -->
+  <section class="earnings-section">
+    <div class="container">
+      <div class="earnings-content">
+        <div class="earnings-text">
+          <h2>Récupérez 90 € par trajet</h2>
+          <p class="earnings-description">
+            Vous avez une voiture ? Faites la travailler pour vous (et pas l'inverse). 
+            Récupérez jusqu'à 90 € par trajet en covoituant 300 km avec 3 passagers minimum.
+          </p>
+          <a href="publish.html" class="btn btn-primary btn-large">
+            <i class="fas fa-plus-circle"></i>
+            Publier vos trajets
+          </a>
+        </div>
+        <div class="earnings-image">
+          <div class="image-placeholder"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION FLEXIBILITY -->
+  <section class="flexibility-section">
+    <div class="container">
+      <div class="flexibility-content">
+        <div class="flexibility-image">
+          <div class="image-placeholder"></div>
+        </div>
+        <div class="flexibility-text">
+          <h2>Où et quand vous voulez</h2>
+          <p class="flexibility-description">
+            Explorez le monde à votre façon et trouvez le trajet idéal grâce à toutes 
+            nos options en bus, en covoiturage ou en train.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION AFFORDABLE -->
+  <section class="affordable-section">
+    <div class="container">
+      <div class="affordable-content">
+        <div class="affordable-text">
+          <h2>Vos trajets préférés à petits prix</h2>
+          <p class="affordable-description">
+            Où que vous alliez, en bus ou en covoiturage, trouvez le trajet idéal parmi 
+            notre large choix de destinations à petits prix.
+          </p>
+        </div>
+        <div class="affordable-image">
+          <div class="image-placeholder"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION SAFETY -->
+  <section class="safety-section">
+    <div class="container">
+      <div class="safety-content">
+        <div class="safety-text">
+          <h2>Voyagez en toute confiance</h2>
+          <p class="safety-description">
+            Nous prenons le temps qu'il faut pour connaître nos membres et nos compagnies 
+            de bus partenaires. Nous vérifions les avis, les profils et les pièces d'id entité. 
+            Vous savez donc avec qui vous allez voyager pour réserver en toute confiance sur 
+            notre plateforme sécurisée.
+          </p>
+        </div>
+        <div class="safety-image">
+          <img src="pfa/IMAGES/img3.webp" alt="Ma photo" class="mauve-field">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TRUST -->
+  <section class="trust-section">
+    <div class="container">
+      <div class="trust-header">
+        <h2>Votre sécurité est notre priorité</h2>
+        <p class="trust-subtitle">
+          Chez Covoiturage Maroc, nous nous sommes fixé comme objectif de construire une 
+          communauté de covoiturage fiable et digne de confiance à travers le monde.
+        </p>
+        <a href="#" class="btn btn-outline">
+          En savoir plus
+        </a>
+      </div>
+
+      <div class="compare-options">
+        <h3>Comparer nos options de trajets</h3>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-icon">
+              <i class="fas fa-car"></i>
+            </div>
+            <h4>Voyager en covoiturage</h4>
+            <ul class="compare-features">
+              <li><i class="fas fa-check"></i> Prix compétitifs</li>
+              <li><i class="fas fa-check"></i> Rencontres conviviales</li>
+              <li><i class="fas fa-check"></i> Flexibilité horaire</li>
+            </ul>
+          </div>
+          
+          <div class="compare-card">
+            <div class="compare-icon">
+              <i class="fas fa-bus"></i>
+            </div>
+            <h4>Voyagez en Bus</h4>
+            <ul class="compare-features">
+              <li><i class="fas fa-check"></i> Horaires fixes</li>
+              <li><i class="fas fa-check"></i> Confort garanti</li>
+              <li><i class="fas fa-check"></i> Wi-Fi à bord</li>
+            </ul>
+          </div>
+          
+          <div class="compare-card">
+            <div class="compare-icon">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <h4>En savoir plus</h4>
+            <p>Découvrez toutes nos options et choisissez celle qui vous convient le mieux.</p>
+            <a href="#" class="compare-link">Découvrir →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="blablacar-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-car"></i>
+            <span>Covoiturage<span>Maroc</span></span>
+          </div>
+          <p class="footer-description">
+            La plateforme de covoiturage préférée des Marocains. Voyagez malin, voyagez ensemble.
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Découvrir</h4>
+          <ul>
+            <li><a href="search.html">Rechercher un trajet</a></li>
+            <li><a href="publish.html">Publier un trajet</a></li>
+            <li><a href="#">Comment ça marche</a></li>
+            <li><a href="#">Tarifs</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Notre entreprise</h4>
+          <ul>
+            <li><a href="qui_somme_nous.html">Qui sommes-nous</a></li>
+            <li><a href="#">Presse</a></li>
+            <li><a href="carrieres.html">Carrières</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>En savoir plus</h4>
+          <ul>
+            <li><a href="#">Confiance et sécurité</a></li>
+            <li><a href="#">Aide</a></li>
+            <li><a href="#">Conditions générales</a></li>
+            <li><a href="#">Politique de confidentialité</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Téléchargez l'app</h4>
+          <div class="app-buttons">
+            <a href="#" class="app-btn">
+              <i class="fab fa-apple"></i>
+              <div>
+                <span>Télécharger sur</span>
+                <strong>App Store</strong>
+              </div>
+            </a>
+            <a href="#" class="app-btn">
+              <i class="fab fa-google-play"></i>
+              <div>
+                <span>Disponible sur</span>
+                <strong>Google Play</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Covoiturage Maroc. Tous droits réservés.</p>
+        <div class="footer-links">
+          <a href="#">Mentions légales</a>
+          <a href="#">Cookies</a>
+          <a href="#">Paramètres</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <script>
+    // Gestion de l'authentification
+    document.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('token');
+      const authSection = document.getElementById('authSection');
+      
+      if (authSection) {
+        if (token) {
+          // Utilisateur connecté
+          authSection.innerHTML = `
+            <a href="bookings.html" class="nav-link">
+              <i class="fas fa-ticket-alt"></i>
+              <span>Mes trajets</span>
+            </a>
+            <div class="user-menu">
+              <div class="user-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="dropdown-menu">
+                <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> Mon profil</a>
+                <a href="bookings.html" class="dropdown-item"><i class="fas fa-ticket-alt"></i> Mes réservations</a>
+                <a href="#" class="dropdown-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+              </div>
+            </div>
+          `;
+          
+          // Déconnexion
+          const logoutBtn = document.getElementById('logoutBtn');
+          if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              localStorage.clear();
+              window.location.href = 'index.html';
+            });
+          }
+        } else {
+          // Non connecté
+          authSection.innerHTML = `
+            <div class="auth-buttons">
+              <a href="login.html" class="btn btn-outline">Connexion</a>
+              <a href="signup.html" class="btn btn-primary">Inscription</a>
+            </div>
+          `;
+        }
+      }
+      
+      // Gestion des options de transport
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.option-card').forEach(c => {
+            c.classList.remove('active');
+          });
+          card.classList.add('active');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

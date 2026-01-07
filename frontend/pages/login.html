@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Se connecter - Covoiturage Maroc</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Styles spécifiques pour la page de connexion */
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+    }
+    
+    .login-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: var(--space-md) 0;
+    }
+    
+    .login-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .login-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    
+    .login-header h1 i {
+      font-size: 1.8rem;
+    }
+    
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 80px);
+      padding: 40px 20px;
+    }
+    
+    .login-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      padding: 48px;
+      width: 100%;
+      max-width: 480px;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .login-header-card {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .login-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    
+    .login-icon i {
+      font-size: 2.5rem;
+      color: white;
+    }
+    
+    .login-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+    
+    .login-subtitle {
+      color: var(--gray-600);
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+    
+    /* Form spécifique */
+    #loginForm .form-group {
+      margin-bottom: 24px;
+    }
+    
+    #loginForm .form-label {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: block;
+      color: var(--gray-800);
+    }
+    
+    #loginForm .form-control {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    
+    #loginForm .form-control:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 175, 245, 0.1);
+    }
+    
+    .login-submit-btn {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: var(--primary-blue);
+      color: white;
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+    }
+    
+    .login-submit-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 175, 245, 0.3);
+    }
+    
+    .login-submit-btn:disabled {
+      background: var(--gray-300);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    .login-links {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-200);
+    }
+    
+    .login-links a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    
+    .login-links a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+    
+    /* Loader */
+    .loader {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 10px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .login-card {
+        padding: 32px 24px;
+      }
+      
+      .login-title {
+        font-size: 1.7rem;
+      }
+      
+      .login-icon {
+        width: 70px;
+        height: 70px;
+      }
+      
+      .login-icon i {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header simple -->
+  <header class="login-header">
+    <div class="container">
+      <h1>
+        <i class="fas fa-car"></i>
+        Covoiturage Maroc
+      </h1>
+      <nav>
+        <a href="index.html">
+          <i class="fas fa-home"></i> Accueil
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Section connexion -->
+  <section class="login-container">
+    <div class="login-card">
+      <!-- En-tête -->
+      <div class="login-header-card">
+        <div class="login-icon">
+          <i class="fas fa-sign-in-alt"></i>
+        </div>
+        <h1 class="login-title">Se connecter</h1>
+        <p class="login-subtitle">Entrez vos identifiants pour accéder à votre compte</p>
+      </div>
+
+      <!-- Formulaire -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="identifier" class="form-label">
+            <i class="fas fa-user"></i> Email ou Téléphone
+          </label>
+          <input 
+            type="text" 
+            id="identifier" 
+            class="form-control"
+            placeholder="ex: +212600000000 ou email@ex.com" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <i class="fas fa-lock"></i> Mot de passe
+          </label>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-control"
+            placeholder="Votre mot de passe" 
+            required
+          >
+        </div>
+
+        <button type="submit" class="login-submit-btn" id="submitBtn">
+          Se connecter
+        </button>
+      </form>
+
+      <!-- Liens supplémentaires -->
+      <div class="login-links">
+        <p style="color: var(--gray-600); margin-bottom: 8px;">
+          Pas de compte ?
+        </p>
+        <a href="signup.html" style="font-size: 1.1rem;">
+          <i class="fas fa-user-plus"></i> S'inscrire
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script de connexion -->
+  <script>
+    // Fonction pour afficher les messages
+    function showAlert(message, type = 'danger') {
+      // Supprimer les anciennes alertes
+      const oldAlerts = document.querySelectorAll('.alert');
+      oldAlerts.forEach(alert => alert.remove());
+      
+      // Créer nouvelle alerte
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type}`;
+      alertDiv.textContent = message;
+      alertDiv.style.cssText = `
+        padding: 16px 20px;
+        border-radius: 8px;
+        margin-bottom: 24px;
+        background: ${type === 'success' ? '#E8F5E9' : '#FFEBEE'};
+        border: 1px solid ${type === 'success' ? '#00B894' : '#E74C3C'};
+        color: ${type === 'success' ? '#006652' : '#A82316'};
+        animation: fadeIn 0.3s ease;
+      `;
+      
+      // Insérer après l'en-tête
+      const header = document.querySelector('.login-header-card');
+      if (header) {
+        header.parentNode.insertBefore(alertDiv, header.nextSibling);
+      }
+      
+      // Supprimer après 5 secondes
+      setTimeout(() => {
+        if (alertDiv.parentNode) {
+          alertDiv.remove();
+        }
+      }, 5000);
+    }
+
+    // Gestion de la connexion
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = document.getElementById('password').value;
+      const submitBtn = document.getElementById('submitBtn');
+      
+      // Validation simple
+      if (!identifier || !password) {
+        showAlert('Veuillez remplir tous les champs', 'danger');
+        return;
+      }
+      
+      // Désactiver le bouton
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="loader"></span> Connexion en cours...';
+      
+      try {
+        console.log('🔄 Tentative de connexion avec:', identifier);
+        
+        // Envoyer la requête au backend
+        const response = await fetch('http://localhost:5000/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ identifier, password })
+        });
+        
+        console.log('📥 Réponse reçue:', response.status);
+        
+        const data = await response.json();
+        console.log('📊 Données:', data);
+        
+        if (!response.ok) {
+          throw new Error(data.message || 'Erreur de connexion');
+        }
+        
+        // SUCCÈS
+        console.log('✅ Connexion réussie!');
+        
+        // Stocker le token et les infos utilisateur
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user || {}));
+        
+        showAlert(`✅ Connexion réussie ! Bienvenue ${data.user?.name || ''}`, 'success');
+        
+        // Redirection après 1.5 secondes
+        setTimeout(() => {
+          window.location.href = 'search.html';
+        }, 1500);
+        
+      } catch (error) {
+        console.error('❌ Erreur:', error);
+        
+        let message = error.message;
+        
+        if (error.message.includes('Failed to fetch')) {
+          message = 'Serveur inaccessible. Vérifiez que le backend est lancé (port 5000)';
+          console.log('🔧 Lancez le backend avec: npm start dans le dossier backend');
+        }
+        
+        showAlert(`❌ ${message}`, 'danger');
+        
+      } finally {
+        // Réactiver le bouton
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+    
+    // Test du backend au chargement
+    window.addEventListener('load', () => {
+      console.log('🔄 Test du backend...');
+      fetch('http://localhost:5000')
+        .then(res => console.log(`✅ Backend accessible (${res.status})`))
+        .catch(err => console.error('❌ Backend inaccessible:', err.message));
+    });
+  </script>
+</body>
+</html>

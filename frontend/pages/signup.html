@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S'inscrire - Covoiturage Maroc</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Styles spécifiques pour la page d'inscription */
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      min-height: 100vh;
+    }
+    
+    .signup-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: var(--space-md) 0;
+    }
+    
+    .signup-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .signup-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    
+    .signup-header h1 i {
+      font-size: 1.8rem;
+    }
+    
+    .signup-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 80px);
+      padding: 40px 20px;
+    }
+    
+    .signup-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      padding: 48px;
+      width: 100%;
+      max-width: 500px;
+      border: 1px solid var(--gray-200);
+    }
+    
+    .signup-header-card {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .signup-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+    
+    .signup-icon i {
+      font-size: 2.5rem;
+      color: white;
+    }
+    
+    .signup-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 8px;
+    }
+    
+    .signup-subtitle {
+      color: var(--gray-600);
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+    
+    /* Form spécifique */
+    #signupForm .form-group {
+      margin-bottom: 20px;
+    }
+    
+    #signupForm .form-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: block;
+      color: var(--gray-800);
+    }
+    
+    #signupForm .form-control {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    
+    #signupForm .form-control:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 175, 245, 0.1);
+    }
+    
+    .signup-submit-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: var(--success);
+      color: white;
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+    }
+    
+    .signup-submit-btn:hover {
+      background: #00A885;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 184, 148, 0.3);
+    }
+    
+    .signup-submit-btn:disabled {
+      background: var(--gray-300);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    /* Section OTP */
+    #otpSection {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .otp-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    
+    .otp-input {
+      width: 50px;
+      height: 60px;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 600;
+      border: 2px solid var(--gray-300);
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+    }
+    
+    .otp-input:focus {
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0, 175, 245, 0.1);
+      outline: none;
+    }
+    
+    .otp-submit-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: var(--primary-blue);
+      color: white;
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .signup-links {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-200);
+    }
+    
+    .signup-links a {
+      color: var(--primary-blue);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    
+    .signup-links a:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+    
+    /* Loader */
+    .loader {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 10px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .signup-card {
+        padding: 32px 24px;
+      }
+      
+      .signup-title {
+        font-size: 1.7rem;
+      }
+      
+      .signup-icon {
+        width: 70px;
+        height: 70px;
+      }
+      
+      .signup-icon i {
+        font-size: 2rem;
+      }
+      
+      .otp-input {
+        width: 45px;
+        height: 55px;
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header simple -->
+  <header class="signup-header">
+    <div class="container">
+      <h1>
+        <i class="fas fa-car"></i>
+        Covoiturage Maroc
+      </h1>
+      <nav>
+        <a href="index.html">
+          <i class="fas fa-home"></i> Accueil
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Section inscription -->
+  <section class="signup-container">
+    <div class="signup-card">
+      <!-- En-tête -->
+      <div class="signup-header-card">
+        <div class="signup-icon">
+          <i class="fas fa-user-plus"></i>
+        </div>
+        <h1 class="signup-title">Créer un compte</h1>
+        <p class="signup-subtitle">Rejoignez la communauté et commencez à covoiturer dès aujourd'hui !</p>
+      </div>
+
+      <!-- Formulaire d'inscription -->
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="name" class="form-label">
+            <i class="fas fa-user"></i> Nom complet
+          </label>
+          <input 
+            type="text" 
+            id="name" 
+            class="form-control"
+            placeholder="Votre nom et prénom" 
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="identifier" class="form-label">
+            <i class="fas fa-envelope"></i> Email ou Téléphone
+          </label>
+          <input 
+            type="text" 
+            id="identifier" 
+            class="form-control"
+            placeholder="ex: +212600000000 ou email@ex.com" 
+            required
+          >
+          <small style="color: var(--gray-500); display: block; margin-top: 4px;">
+            Format accepté: email ou numéro marocain (+212...)
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <i class="fas fa-lock"></i> Mot de passe
+          </label>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-control"
+            placeholder="Minimum 6 caractères" 
+            required
+            minlength="6"
+          >
+        </div>
+
+        <button type="submit" class="signup-submit-btn" id="signupSubmitBtn">
+          <i class="fas fa-arrow-right"></i> Créer mon compte
+        </button>
+      </form>
+
+      <!-- Section OTP (cachée par défaut) -->
+      <div id="otpSection">
+        <div class="signup-header-card" style="margin-bottom: 24px;">
+          <h3 style="font-size: 1.5rem; color: var(--gray-900); margin-bottom: 8px;">
+            <i class="fas fa-shield-alt"></i> Vérification
+          </h3>
+          <p class="signup-subtitle" style="font-size: 1rem;">
+            Un code à 6 chiffres a été envoyé par SMS ou email
+          </p>
+        </div>
+
+        <form id="otpForm">
+          <div class="otp-container">
+            <input type="text" class="otp-input" maxlength="1" data-index="1">
+            <input type="text" class="otp-input" maxlength="1" data-index="2">
+            <input type="text" class="otp-input" maxlength="1" data-index="3">
+            <input type="text" class="otp-input" maxlength="1" data-index="4">
+            <input type="text" class="otp-input" maxlength="1" data-index="5">
+            <input type="text" class="otp-input" maxlength="1" data-index="6">
+          </div>
+          
+          <button type="submit" class="otp-submit-btn" id="otpSubmitBtn">
+            Valider le code
+          </button>
+          
+          <p style="text-align: center; margin-top: 16px; color: var(--gray-600);">
+            Vous n'avez pas reçu de code ?
+            <a href="#" id="resendOTP" style="color: var(--primary-blue);">
+              Renvoyer
+            </a>
+          </p>
+        </form>
+      </div>
+
+      <!-- Liens supplémentaires -->
+      <div class="signup-links">
+        <p style="color: var(--gray-600); margin-bottom: 8px;">
+          Déjà membre ?
+        </p>
+        <a href="login.html" style="font-size: 1.1rem;">
+          <i class="fas fa-sign-in-alt"></i> Se connecter
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Script d'inscription -->
+  <script>
+    // Fonction pour afficher les messages
+    function showAlert(message, type = 'danger') {
+      // Supprimer les anciennes alertes
+      const oldAlerts = document.querySelectorAll('.alert');
+      oldAlerts.forEach(alert => alert.remove());
+      
+      // Créer nouvelle alerte
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type}`;
+      alertDiv.innerHTML = message; // Utiliser innerHTML pour supporter le HTML
+      alertDiv.style.cssText = `
+        padding: 16px 20px;
+        border-radius: 8px;
+        margin-bottom: 24px;
+        background: ${type === 'success' ? '#E8F5E9' : 
+                     type === 'warning' ? '#FFF3CD' : '#FFEBEE'};
+        border: 1px solid ${type === 'success' ? '#00B894' : 
+                          type === 'warning' ? '#FFC107' : '#E74C3C'};
+        color: ${type === 'success' ? '#006652' : 
+                type === 'warning' ? '#856404' : '#A82316'};
+        animation: fadeIn 0.3s ease;
+        line-height: 1.6;
+      `;
+      
+      // Insérer après l'en-tête
+      const header = document.querySelector('.signup-header-card');
+      if (header) {
+        header.parentNode.insertBefore(alertDiv, header.nextSibling);
+      }
+      
+      // Supprimer après 15 secondes (plus long pour les codes OTP)
+      setTimeout(() => {
+        if (alertDiv.parentNode) {
+          alertDiv.style.opacity = '0';
+          alertDiv.style.transition = 'opacity 0.3s';
+          setTimeout(() => alertDiv.remove(), 300);
+        }
+      }, 15000);
+    }
+
+    // Validation email/téléphone
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function validateMoroccanPhone(phone) {
+      return /^\+212[67]\d{8}$/.test(phone);
+    }
+
+    // Données temporaires pour OTP
+    let tempSignupData = {};
+
+    // Gestion de l'inscription
+    document.getElementById('signupForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = document.getElementById('password').value;
+      const submitBtn = document.getElementById('signupSubmitBtn');
+      
+      // Validation
+      if (!name || !identifier || !password) {
+        showAlert('Veuillez remplir tous les champs', 'danger');
+        return;
+      }
+      
+      if (password.length < 6) {
+        showAlert('Le mot de passe doit contenir au moins 6 caractères', 'danger');
+        return;
+      }
+      
+      if (!validateEmail(identifier) && !validateMoroccanPhone(identifier)) {
+        showAlert('Veuillez entrer un email valide ou un numéro marocain (+212...)', 'danger');
+        return;
+      }
+      
+      // Désactiver le bouton
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="loader"></span> Envoi en cours...';
+      
+      try {
+        console.log('🔄 Tentative d\'inscription avec:', identifier);
+        
+        // Envoyer la requête au backend
+        const response = await fetch('http://localhost:5000/api/auth/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ name, identifier, password })
+        });
+        
+        console.log('📥 Réponse reçue:', response.status);
+        
+        const data = await response.json();
+        console.log('📊 Données:', data);
+        
+        if (!response.ok) {
+          throw new Error(data.message || 'Erreur d\'inscription');
+        }
+        
+        // SUCCÈS - OTP requis
+        let alertMessage = '✅ Code OTP envoyé avec succès !';
+        
+        // Afficher le code OTP si disponible (mode développement)
+        if (data.data && data.data.otp) {
+          alertMessage += `<br><br><strong style="font-size: 1.2em; color: #00AFF5;">🔐 Votre code OTP : ${data.data.otp}</strong><br><small style="color: #666;">(En développement, le code est affiché ici et dans la console du serveur)</small>`;
+        } else {
+          alertMessage += ' Vérifiez vos messages (SMS/Email).';
+        }
+        
+        showAlert(alertMessage, 'success');
+        
+        // Sauvegarder les données temporaires
+        tempSignupData = { name, identifier, password };
+        
+        // Sauvegarder aussi le code OTP pour faciliter le test
+        if (data.data && data.data.otp) {
+          tempSignupData.otp = data.data.otp;
+        }
+        
+        // Afficher la section OTP
+        document.getElementById('signupForm').style.display = 'none';
+        document.getElementById('otpSection').style.display = 'block';
+        
+        // Focus sur le premier champ OTP
+        setTimeout(() => {
+          document.querySelector('.otp-input[data-index="1"]').focus();
+        }, 100);
+        
+      } catch (error) {
+        console.error('❌ Erreur:', error);
+        
+        let message = error.message;
+        
+        if (error.message.includes('Failed to fetch')) {
+          message = 'Serveur inaccessible. Vérifiez que le backend est lancé (port 5000)';
+        }
+        
+        showAlert(`❌ ${message}`, 'danger');
+        
+      } finally {
+        // Réactiver le bouton
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+
+    // Gestion des inputs OTP (auto-focus)
+    document.querySelectorAll('.otp-input').forEach(input => {
+      input.addEventListener('input', (e) => {
+        const index = parseInt(e.target.dataset.index);
+        
+        // Si un chiffre est entré, passer au champ suivant
+        if (e.target.value.length === 1 && index < 6) {
+          document.querySelector(`.otp-input[data-index="${index + 1}"]`).focus();
+        }
+        
+        // Si backspace sur champ vide, revenir au précédent
+        if (e.target.value.length === 0 && e.inputType === 'deleteContentBackward' && index > 1) {
+          document.querySelector(`.otp-input[data-index="${index - 1}"]`).focus();
+        }
+      });
+      
+      // Navigation avec les flèches
+      input.addEventListener('keydown', (e) => {
+        const index = parseInt(e.target.dataset.index);
+        
+        if (e.key === 'ArrowLeft' && index > 1) {
+          document.querySelector(`.otp-input[data-index="${index - 1}"]`).focus();
+        }
+        
+        if (e.key === 'ArrowRight' && index < 6) {
+          document.querySelector(`.otp-input[data-index="${index + 1}"]`).focus();
+        }
+      });
+    });
+
+    // Gestion de la vérification OTP
+    document.getElementById('otpForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      // Récupérer les 6 chiffres
+      const otpDigits = Array.from(document.querySelectorAll('.otp-input'))
+        .map(input => input.value)
+        .join('');
+      
+      if (otpDigits.length !== 6) {
+        showAlert('Veuillez entrer les 6 chiffres du code', 'danger');
+        return;
+      }
+      
+      const submitBtn = document.getElementById('otpSubmitBtn');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="loader"></span> Vérification...';
+      
+      try {
+        console.log('🔄 Vérification OTP:', otpDigits);
+        
+        // Vérifier l'OTP
+        const response = await fetch('http://localhost:5000/api/auth/verify-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...tempSignupData,
+            otp: otpDigits
+          })
+        });
+        
+        console.log('📥 Réponse OTP:', response.status);
+        
+        const data = await response.json();
+        console.log('📊 Données:', data);
+        
+        if (!response.ok) {
+          throw new Error(data.message || 'Code OTP incorrect');
+        }
+        
+        // SUCCÈS
+        showAlert('✅ Compte créé avec succès ! Bienvenue !', 'success');
+        
+        // Stocker le token et les infos utilisateur
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user || {}));
+        
+        // Redirection après 1.5 secondes
+        setTimeout(() => {
+          window.location.href = 'search.html';
+        }, 1500);
+        
+      } catch (error) {
+        console.error('❌ Erreur OTP:', error);
+        showAlert(`❌ ${error.message}`, 'danger');
+        
+        // Réinitialiser les champs OTP
+        document.querySelectorAll('.otp-input').forEach(input => {
+          input.value = '';
+        });
+        document.querySelector('.otp-input[data-index="1"]').focus();
+        
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+
+    // Renvoyer l'OTP
+    document.getElementById('resendOTP').addEventListener('click', async function(e) {
+      e.preventDefault();
+      
+      if (!tempSignupData.identifier) {
+        showAlert('Impossible de renvoyer le code', 'danger');
+        return;
+      }
+      
+      const resendLink = this;
+      const originalText = resendLink.innerHTML;
+      resendLink.innerHTML = '<span class="loader"></span>';
+      resendLink.style.pointerEvents = 'none';
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/auth/resend-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ identifier: tempSignupData.identifier })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          let alertMessage = '✅ Nouveau code OTP envoyé !';
+          
+          // Afficher le code OTP si disponible
+          if (data.data && data.data.otp) {
+            alertMessage += `<br><br><strong style="font-size: 1.2em; color: #00AFF5;">🔐 Votre nouveau code OTP : ${data.data.otp}</strong><br><small style="color: #666;">(En développement, le code est affiché ici et dans la console du serveur)</small>`;
+            tempSignupData.otp = data.data.otp;
+          }
+          
+          showAlert(alertMessage, 'success');
+        } else {
+          throw new Error(data.message || 'Erreur lors de l\'envoi');
+        }
+        
+      } catch (error) {
+        showAlert(`❌ ${error.message}`, 'danger');
+      } finally {
+        resendLink.innerHTML = originalText;
+        resendLink.style.pointerEvents = 'auto';
+      }
+    });
+    
+    // Test du backend au chargement
+    window.addEventListener('load', () => {
+      console.log('🔄 Test du backend...');
+      fetch('http://localhost:5000')
+        .then(res => console.log(`✅ Backend accessible (${res.status})`))
+        .catch(err => console.error('❌ Backend inaccessible:', err.message));
+    });
+  </script>
+</body>
+</html>
